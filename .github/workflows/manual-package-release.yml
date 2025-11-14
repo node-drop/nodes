@@ -1,0 +1,55 @@
+name: Create Package Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., v1.0.0)'
+        required: true
+        type: string
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      
+      - name: Create individual package zips
+        run: |
+          mkdir -p dist
+          cd packages
+          for package in */; do
+            package_name="${package%/}"
+            echo "Creating zip for $package_name..."
+            cd "$package_name"
+            zip -r "../../dist/${package_name}.zip" . \
+              -x "node_modules/*" \
+              -x "*.log" \
+              -x ".git/*" \
+              -x "package-lock.json"
+            cd ..
+          done
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ inputs.version }}
+          name: Release ${{ inputs.version }}
+          files: dist/*.zip
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

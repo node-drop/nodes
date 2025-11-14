@@ -30,7 +30,11 @@ node-drop-monorepo/
 
 ## Getting Started
 
-### Installation
+### Download Individual Nodes
+
+You can download individual nodes as zip files from our [Releases page](https://github.com/node-drop/nodes/releases). Each release includes separate zip files for every node package.
+
+### Development Installation
 
 ```bash
 pnpm install
