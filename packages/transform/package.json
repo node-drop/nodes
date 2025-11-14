@@ -1,0 +1,27 @@
+{
+  "name": "@node-drop/transform",
+  "version": "1.0.0",
+  "description": "Transform data by adding, modifying, renaming, or removing fields",
+  "main": "index.js",
+  "author": "",
+  "keywords": [
+    "nodeDrop",
+    "nd-node",
+    "workflow",
+    "automation",
+    "transform",
+    "data"
+  ],
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "eslint ."
+  },
+  "nodes": [
+    "nodes/Transform.node.js"
+  ],
+  "credentials": [],
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

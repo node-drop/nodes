@@ -1,0 +1,30 @@
+{
+  "name": "@node-drop/jwt-auth",
+  "version": "1.0.0",
+  "description": "JWT token generation, verification, and authentication for REST APIs",
+  "main": "index.js",
+  "author": "node-drop",
+  "keywords": [
+    "nodeDrop",
+    "nd-node",
+    "workflow",
+    "automation",
+    "jwt",
+    "authentication",
+    "token"
+  ],
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "eslint ."
+  },
+  "nodes": [
+    "nodes/JwtAuth.node.js"
+  ],
+  "credentials": [],
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

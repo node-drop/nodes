@@ -1,0 +1,27 @@
+{
+  "name": "@node-drop/http-response",
+  "version": "1.0.0",
+  "description": "Send HTTP responses with custom status codes, headers, and body for REST API endpoints",
+  "main": "index.js",
+  "author": "node-drop",
+  "keywords": [
+    "nodeDrop",
+    "nd-node",
+    "workflow",
+    "automation",
+    "http",
+    "response"
+  ],
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "eslint ."
+  },
+  "nodes": [
+    "nodes/HttpResponse.node.js"
+  ],
+  "credentials": [],
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

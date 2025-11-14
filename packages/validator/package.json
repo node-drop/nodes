@@ -1,0 +1,27 @@
+{
+  "name": "@node-drop/validator",
+  "version": "1.0.0",
+  "description": "Validate data with comprehensive rules - required fields, data types, email, URL, min/max, regex patterns",
+  "main": "index.js",
+  "author": "node-drop",
+  "keywords": [
+    "nodeDrop",
+    "nd-node",
+    "workflow",
+    "automation",
+    "validation",
+    "validator"
+  ],
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "eslint ."
+  },
+  "nodes": [
+    "nodes/Validator.node.js"
+  ],
+  "credentials": [],
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

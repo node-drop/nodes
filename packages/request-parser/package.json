@@ -1,0 +1,28 @@
+{
+  "name": "@node-drop/request-parser",
+  "version": "1.0.0",
+  "description": "Parse and extract data from incoming HTTP requests - query params, path params, body, headers, and files",
+  "main": "index.js",
+  "author": "node-drop",
+  "keywords": [
+    "nodeDrop",
+    "nd-node",
+    "workflow",
+    "automation",
+    "http",
+    "request",
+    "parser"
+  ],
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "eslint ."
+  },
+  "nodes": [
+    "nodes/RequestParser.node.js"
+  ],
+  "credentials": [],
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

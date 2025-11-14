@@ -1,0 +1,34 @@
+{
+  "name": "@node-drop/nodes",
+  "version": "1.0.0",
+  "description": "Official NodeDrop nodes - Collection of workflow automation nodes",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:node-drop/nodes.git"
+  },
+  "homepage": "https://github.com/node-drop/nodes#readme",
+  "bugs": {
+    "url": "https://github.com/node-drop/nodes/issues"
+  },
+  "scripts": {
+    "install:all": "pnpm install",
+    "clean": "pnpm -r clean",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build"
+  },
+  "keywords": [
+    "nodeDrop",
+    "workflow",
+    "automation",
+    "monorepo"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  }
+}
