@@ -14,7 +14,7 @@
   "scripts": {
     "install:all": "pnpm install",
     "clean": "pnpm -r clean",
-    "test": "pnpm -r test",
+    "test": "node scripts/verify-registry.mjs",
     "lint": "pnpm -r lint",
     "build": "pnpm -r build"
   },

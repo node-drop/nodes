@@ -1,119 +1,22 @@
 # NodeDrop Nodes
 
-Official collection of workflow automation nodes for the NodeDrop platform.
+Edit official packages in [registry](registry). NodeDrop bundles a checked copy into its API and worker image. The older `packages/` workspace remains available for historical source and local changes. Release jobs read only `registry/`.
 
-[![GitHub](https://img.shields.io/github/license/node-drop/nodes)](LICENSE)
-[![pnpm](https://img.shields.io/badge/maintained%20with-pnpm-cc00ff.svg)](https://pnpm.io/)
+## Develop and verify
 
-## Structure
+1. Create a folder under `registry/` or update an existing integration. See [GitHub](registry/github) for an example with separate properties, operations and transport.
+2. Keep the node type names stable. Declare the entry point, dependencies and `nodeDrop` file lists in `package.json`. Increment the version for every change to a shipped file.
+3. Run `node scripts/verify-registry.mjs` here to check syntax and manifests. The application supplies the TypeScript `@nodedrop/node-sdk` workspace dependency. Use `parameter(this, "options", {})` for defaults. The second argument to `getNodeParameter` is a numeric index.
+4. In the adjacent NodeDrop application run the checks below. Review the exported catalog and checksums before releasing both repositories.
 
-```
-node-drop-monorepo/
-├── packages/
-│   ├── api-response/
-│   ├── delay/
-│   ├── email/
-│   ├── google-drive/
-│   ├── http-response/
-│   ├── jwt-auth/
-│   ├── mongodb/
-│   ├── mysql/
-│   ├── postgresql/
-│   ├── request-parser/
-│   ├── slack/
-│   ├── text-parser/
-│   ├── transform/
-│   └── validator/
-├── package.json
-└── README.md
+```sh
+bun install --frozen-lockfile
+bun run build:shared
+bun run nodes:sync
+node scripts/sync-official-nodes.mjs --check
+bun run test:nodes
 ```
 
-## Getting Started
+## Distribution
 
-### Download Individual Nodes
-
-You can download individual nodes as zip files from our [Releases page](https://github.com/node-drop/nodes/releases). Each release includes separate zip files for every node package.
-
-### Development Installation
-
-```bash
-pnpm install
-```
-
-This will install dependencies for all packages in the monorepo using pnpm workspaces.
-
-### Working with Packages
-
-Each package follows a consistent structure:
-
-```
-package-name/
-├── nodes/              # Node implementations
-├── credentials/        # Credential definitions (if needed)
-├── tests/             # Test files
-├── index.js           # Package entry point
-├── package.json       # Package configuration
-└── README.md          # Package documentation
-```
-
-### Available Packages
-
-- **@node-drop/api-response** - Smart REST API response handling
-- **@node-drop/delay** - Execution delays for workflows
-- **@node-drop/email** - SMTP/IMAP email operations
-- **@node-drop/google-drive** - Google Drive integration
-- **@node-drop/http-response** - HTTP response handling
-- **@node-drop/jwt-auth** - JWT authentication
-- **@node-drop/mongodb** - MongoDB operations
-- **@node-drop/mysql** - MySQL database operations
-- **@node-drop/postgresql** - PostgreSQL database operations
-- **@node-drop/request-parser** - HTTP request parsing
-- **@node-drop/slack** - Slack integration
-- **@node-drop/text-parser** - Text parsing utilities
-- **@node-drop/transform** - Data transformation
-- **@node-drop/validator** - Data validation
-
-## Development
-
-### Running Tests
-
-```bash
-pnpm test
-```
-
-### Linting
-
-```bash
-pnpm lint
-```
-
-### Building
-
-```bash
-pnpm build
-```
-
-### Working with Individual Packages
-
-```bash
-# Install dependencies for a specific package
-pnpm --filter @node-drop/package-name install
-
-# Run scripts in a specific package
-pnpm --filter @node-drop/package-name test
-
-# Add a dependency to a specific package
-pnpm --filter @node-drop/package-name add dependency-name
-```
-
-## Contributing
-
-Each package should maintain:
-- Clear documentation in its README.md
-- Consistent code structure
-- Proper error handling
-- Unit tests where applicable
-
-## License
-
-MIT
+Release workflows create a versioned source ZIP for each package. Native providers run as reviewed code bundled in the matching host image. The production allowlist is maintained in NodeDrop's `backend/src/services/nodes/OfficialCatalog.ts`. Uploaded workspace transforms use the isolated JSON format described in the application's `docs/create-custom-node/EXTERNAL_NODES.md`. The workspace UI does not accept executable ZIPs.

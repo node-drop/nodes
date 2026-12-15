@@ -11,49 +11,54 @@ on:
 jobs:
   create-packages:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 8
-      
+          node-version: '22'
+
       - name: Create individual package zips
         run: |
           mkdir -p dist
-          cd packages
+          node scripts/verify-registry.mjs
+          cd registry
           for package in */; do
+            test -f "$package/package.json" || continue
             package_name="${package%/}"
             echo "Creating zip for $package_name..."
             cd "$package_name"
-            zip -r "../../dist/${package_name}.zip" . \
+            version=$(node -p "require('./package.json').version")
+            zip -r "../../dist/${package_name}-${version}.zip" . \
               -x "node_modules/*" \
               -x "*.log" \
               -x ".git/*" \
-              -x "package-lock.json"
+              -x "package-lock.json" "tests/*" "test-*.js"
+            unzip -tq "../../dist/${package_name}-${version}.zip"
             cd ..
           done
-      
+          cd ../dist
+          sha256sum *.zip > SHA256SUMS
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: node-packages
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
           retention-days: 90
-      
+
       - name: Create Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v1
         with:
-          files: dist/*.zip
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

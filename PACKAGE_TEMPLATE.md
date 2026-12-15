@@ -1,5 +1,7 @@
 # Package Template
 
+> New packages live in [registry](registry). Follow the [current manifest](registry/github/package.json) and [verification guide](README.md). This template describes the legacy workspace.
+
 Use this template when creating new packages in the monorepo.
 
 ## Standard Package Structure
